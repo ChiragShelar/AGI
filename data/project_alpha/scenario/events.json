@@ -1,0 +1,55 @@
+{
+  "project_start": "2026-12-03",
+  "events": [
+    {
+      "day": 1,
+      "type": "email",
+      "title": "Halden replies on SUB-107 with a delivery slip",
+      "email": {
+        "from": "pnair@halden-gen.example",
+        "subject": "RE: SUB-107 Generator set shop drawings",
+        "body": "Apologies for the delay. Shop drawings for SUB-107 will be submitted on 2026-12-09. Please note our engine supplier has advised a slip: generator delivery moves from 2027-03-12 to 2027-04-02. Priya"
+      }
+    },
+    {
+      "day": 2,
+      "type": "email",
+      "title": "PolarFlow submits SUB-106",
+      "email": {
+        "from": "lena.hart@polarflow.example",
+        "subject": "RE: SUB-106 CRAH unit product data",
+        "body": "Please find the CRAH product data for SUB-106 submitted today via the portal. Lena"
+      }
+    },
+    {
+      "day": 2,
+      "type": "email",
+      "title": "ABC Electricals: SUB-104 date and conduit slip",
+      "email": {
+        "from": "s.okafor@abcelectricals.example",
+        "subject": "RE: SUB-104 Panelboards shop drawings",
+        "body": "SUB-104 panelboard shop drawings will be issued 2026-12-11. Separately, the PO-2041 conduit balance is now 2026-12-19, not 12/12, due to resin shortage at the plant. Sam"
+      }
+    },
+    {
+      "day": 3,
+      "type": "document",
+      "title": "RFI-017 answered by Civil EOR",
+      "document": {
+        "name": "rfi_017_response.txt",
+        "folder": "rfis",
+        "text": "RFI-017 RESPONSE (2026-12-06): Lower duct bank DB-3 by 18 in at STA 3+40 to clear storm drain. Provide 3 in concrete cover. No change to conduit quantity. - Civil EOR"
+      }
+    },
+    {
+      "day": 5,
+      "type": "email",
+      "title": "Voltline revises its price",
+      "email": {
+        "from": "rhea.patel@voltline.example",
+        "subject": "Quotation QT-VL-2291 price revision",
+        "body": "Due to copper price movement, QT-VL-2291 is revised to USD 456,000 effective immediately. Lead time unchanged. Rhea"
+      }
+    }
+  ]
+}

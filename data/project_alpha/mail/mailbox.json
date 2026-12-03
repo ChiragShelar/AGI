@@ -1,0 +1,29 @@
+[
+  {
+    "id": "M-0001",
+    "folder": "inbox",
+    "date": "2026-11-21",
+    "from": "o.haddad@gridlink.example",
+    "to": "pe@projectalpha.example",
+    "subject": "RE: SUB-108 UPS product data",
+    "body": "Hi, the UPS product data is with our engineering team, we expect to send it next week. Regards, Omar"
+  },
+  {
+    "id": "M-0002",
+    "folder": "inbox",
+    "date": "2026-11-27",
+    "from": "s.okafor@abcelectricals.example",
+    "to": "pe@projectalpha.example",
+    "subject": "PO-2041 conduit balance",
+    "body": "Balance of 4,800 ft of 4in PVC conduit is scheduled to ship to arrive 2026-12-12. Sam"
+  },
+  {
+    "id": "M-0003",
+    "folder": "sent",
+    "date": "2026-11-14",
+    "from": "pe@projectalpha.example",
+    "to": "j.kim@safeguardfire.example",
+    "subject": "SUB-109 returned - Revise & Resubmit",
+    "body": "Jin, SUB-109 returned R&R. Please resubmit by 2026-11-19 addressing comments 1-6."
+  }
+]
