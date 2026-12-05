@@ -6,3 +6,8 @@ frontend/node_modules/
 frontend/.next/
 frontend/next-env.d.ts
 data/project_alpha/workspace/
+
+# Local planning documents and generated reports/previews
+/Construction Agent Plan.pdf
+/output/
+/tmp/
