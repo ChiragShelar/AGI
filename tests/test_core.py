@@ -1,7 +1,7 @@
 """Offline tests of Amber's safety-critical machinery (no Groq calls).
 
 Covers: approval gating, deduplication, re-approval on changed payloads, crash
-reconciliation in the action ledger, wait/reply routing, timeouts, the mock specialists'
+reconciliation in the action ledger, wait/reply routing, timeouts, the specialists'
 calculations and specialist-disagreement handling.
 
 Run:  .venv/bin/python -m tests.test_core
@@ -159,8 +159,17 @@ call("consult_procurement", {"package": "480V switchgear", "budget_usd": 500000}
 latest = db.loads(db.q1("SELECT output_json FROM specialist_calls WHERE agent='procurement' ORDER BY created_at DESC")["output_json"])
 vol = next(b for b in latest["data"]["bids"] if b["vendor"] == "Voltline Power Systems")
 check("procurement picks up the price revision emailed after the quote", vol["price"] == 456000.0 and "price_revision" in vol, vol)
+db.x("UPDATE jobs SET instruction=? WHERE id=?", ("Test scenario: Meridian drawings approved on 2027-03-15", job["id"]))
 call("consult_schedule", {"mode": "delivery_options", "options": [{"vendor": "Northstar Electric", "lead_time_weeks": 16},
-                                                                 {"vendor": "Meridian Switchgear Co.", "lead_time_weeks": 20}]}, ctx)
+                                                                 {"vendor": "Meridian Switchgear Co.", "lead_time_weeks": 20,
+                                                                  "lead_time_basis": "after approved drawings", "approved_drawings_date": "2027-03-15"}]}, ctx)
+# Inject an erroneous specialist claim to exercise conflict recovery. Production
+# procurement no longer declares unverified delivery lead times acceptable.
+mocks.record(ctx, "procurement", "review", {}, {
+    "summary": "Deliberately wrong test claims", "confidence": 0.7,
+    "assessments": [{"subject": name, "aspect": "delivery", "stance": "positive",
+                     "claim": "Delivery acceptable (test fixture)", "evidence": []}
+                    for name in ("Northstar Electric", "Meridian Switchgear Co.")], "data": {}})
 notes = cross_check(job["id"], ctx.task_id)
 conf = db.q("SELECT subject, aspect, status FROM conflicts WHERE job_id=?", (job["id"],))
 check("delivery disagreements detected", {(c["subject"], c["aspect"]) for c in conf} >= {("Northstar Electric", "delivery"),
